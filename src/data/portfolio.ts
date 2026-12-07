@@ -21,7 +21,7 @@ export const SITE_META = {
   tagline: "Building intelligent systems that work beyond the prompt.",
   description:
     "Personal engineering portfolio of Sathwik Kumar Kolli — Computer Science undergraduate building agentic AI systems, retrieval pipelines, and reliable backend architectures.",
-  url: "https://sathwik-portfolio.sathwikkumar271.workers.dev",
+  url: "https://kollisathwikkumar.sathwikkumar271.workers.dev",
   location: "India",
 } as const;
 
