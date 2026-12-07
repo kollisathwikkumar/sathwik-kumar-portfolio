@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 3663 >> stream
+BT /F2 18 Tf 0.05 0.06 0.08 rg 50 752 Td (SATHWIK KUMAR KOLLI) Tj ET
+BT /F2 10.5 Tf 0.04 0.45 0.55 rg 50 734 Td (Independent AI Engineer / Software Developer) Tj ET
+BT /F1 8.8 Tf 0.28 0.31 0.36 rg 50 719 Td (Email: sathwikkumar271@gmail.com  |  GitHub: github.com/kollisathwikkumar  |  LinkedIn: linkedin.com/in/kolli-sathwik-kumar/) Tj ET
+0.8 0.82 0.85 RG 0.6 w 50 709 m 562 709 l S
+BT /F2 10 Tf 0.04 0.45 0.55 rg 50 691 Td (EDUCATION) Tj ET
+BT /F2 10 Tf 0.1 0.1 0.12 rg 50 676 Td (Lovely Professional University - B.Tech, Computer Science and Engineering) Tj ET
+BT /F1 9.5 Tf 0.28 0.31 0.36 rg 455 676 Td (August 2023 - Present) Tj ET
+0.8 0.82 0.85 RG 0.6 w 50 662 m 562 662 l S
+BT /F2 10 Tf 0.04 0.45 0.55 rg 50 644 Td (ENGINEERING PROJECTS) Tj ET
+BT /F2 10.2 Tf 0.1 0.1 0.12 rg 50 628 Td (INCIDENTOPS AI - Intelligent Ticket Routing & Resolution) Tj ET
+BT /F1 8.8 Tf 0.28 0.31 0.36 rg 50 615 Td (Stack: LangGraph, RAG, Sentence-Transformers, ClickHouse, Go, FastAPI, Redpanda) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 603 Td (AI-powered incident management system that classifies support tickets, retrieves relevant) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 591 Td (resolutions via RAG, protects data with a Go privacy shield, and escalates uncertain cases.) Tj ET
+BT /F2 10.2 Tf 0.1 0.1 0.12 rg 50 574 Td (SWARM - Multi-Agent Code Review Workbench) Tj ET
+BT /F1 8.8 Tf 0.28 0.31 0.36 rg 50 561 Td (Stack: Microsoft Agent Framework, FastAPI, Next.js, TypeScript, Git Sandboxes) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 549 Td (Coordinated multi-agent workbench running six specialized AI agents in parallel over) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 537 Td (repository diffs, validating patches in isolated Git sandboxes with human approval.) Tj ET
+BT /F2 10.2 Tf 0.1 0.1 0.12 rg 50 520 Td (FLIGHTS AGENT - Conversational Flight Search & Verification) Tj ET
+BT /F1 8.8 Tf 0.28 0.31 0.36 rg 50 507 Td (Stack: NVIDIA NIM, FastAPI, Pydantic, AviationStack, Ignav, Scrapling) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 495 Td (Conversational flight-search assistant combining multi-turn session memory, airport) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 483 Td (resolution, route/budget validation, live fare APIs, and Scrapling link verification.) Tj ET
+0.8 0.82 0.85 RG 0.6 w 50 470 m 562 470 l S
+BT /F2 10 Tf 0.04 0.45 0.55 rg 50 452 Td (TECHNICAL CAPABILITIES) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 437 Td (Programming: Python, TypeScript, Java, Go, SQL) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 424 Td (AI & LLM: LLM APIs, Gemini, NVIDIA NIM, LangGraph, Microsoft Agent Framework, RAG, Embeddings, Tool Calling) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 411 Td (Backend & Data: FastAPI, Flask, REST APIs, Pydantic, PostgreSQL, ClickHouse) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 398 Td (Frontend & Infra: React, Next.js, Streamlit, Docker, Kubernetes, Git, Linux) Tj ET
+0.8 0.82 0.85 RG 0.6 w 50 384 m 562 384 l S
+BT /F2 10 Tf 0.04 0.45 0.55 rg 50 366 Td (ACHIEVEMENTS) Tj ET
+BT /F2 10 Tf 0.1 0.1 0.12 rg 50 351 Td (NASSCOM Agentic AI Hackathon 2026 - 1st Runner-Up) Tj ET
+BT /F1 9.3 Tf 0.28 0.31 0.36 rg 50 338 Td (Project: AI-Powered Ticket Routing & Resolution Agent) Tj ET
+0.8 0.82 0.85 RG 0.6 w 50 324 m 562 324 l S
+BT /F2 10 Tf 0.04 0.45 0.55 rg 50 306 Td (CERTIFICATIONS) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 291 Td (- The Bits and Bytes of Computer Networking - Coursera) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 278 Td (- Lean Management - Simplilearn) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 265 Td (- Fundamentals of Network Communication - Coursera) Tj ET
+BT /F1 9.3 Tf 0.1 0.1 0.12 rg 50 252 Td (- Introduction to Hardware and Operating Systems - Coursera) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003966 00000 n 
+0000004036 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+4111
+%%EOF

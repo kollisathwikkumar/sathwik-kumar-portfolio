@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 725 500" width="725" height="500">
+  <rect width="725" height="500" fill="#111215"/>
+  <rect x="0.5" y="0.5" width="724" height="499" fill="none" stroke="#262830"/>
+  <line x1="48" y1="64" x2="677" y2="64" stroke="#262830"/>
+  <line x1="48" y1="436" x2="677" y2="436" stroke="#262830"/>
+  <text x="362.5" y="246" text-anchor="middle" fill="#F4F4F5" font-family="-apple-system, BlinkMacSystemFont, 'Geist', sans-serif" font-size="44" font-weight="600" letter-spacing="-0.02em">INCIDENTOPS AI</text>
+  <text x="362.5" y="290" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" letter-spacing="0.14em">TICKET ROUTING &amp; PRIVACY PIPELINE</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 725 500" width="725" height="500">
+  <rect width="725" height="500" fill="#F5F5F7"/>
+  <rect x="0.5" y="0.5" width="724" height="499" fill="none" stroke="#D4D4D8"/>
+  <line x1="48" y1="64" x2="677" y2="64" stroke="#D4D4D8"/>
+  <line x1="48" y1="436" x2="677" y2="436" stroke="#D4D4D8"/>
+  <text x="362.5" y="246" text-anchor="middle" fill="#141414" font-family="-apple-system, BlinkMacSystemFont, 'Geist', sans-serif" font-size="44" font-weight="600" letter-spacing="-0.02em">CHRONTINAL</text>
+  <text x="362.5" y="290" text-anchor="middle" fill="#52525B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" letter-spacing="0.14em">COGNITIVE LOG INVESTIGATION</text>
+</svg>
