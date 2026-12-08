@@ -9,7 +9,10 @@ import {
   useSpring,
 } from "motion/react";
 import { CONTACT_DATA } from "@/data/portfolio";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+
+const HERO_ICON_BTN_CLASS =
+  "inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/35 bg-white/15 text-white backdrop-blur-sm shadow-[0_4px_0_#001A99] hover:bg-[#CCFF00] hover:text-[#141414] hover:border-[#CCFF00] hover:translate-y-[1px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[4px] active:shadow-none transition-all cursor-pointer";
 
 const ArrowGreenLeft = ({ reduced }: { reduced: boolean | null }) => (
   <svg
@@ -1178,7 +1181,7 @@ export const Component = ({
             className="mt-7 md:mt-9 flex flex-col items-center gap-6"
           >
             <div
-              className="flex items-center justify-center gap-3 sm:gap-4"
+              className="flex flex-wrap items-center justify-center gap-3 sm:gap-4"
               aria-label="Quick links"
             >
               <button
@@ -1186,7 +1189,7 @@ export const Component = ({
                 onClick={() => window.dispatchEvent(new CustomEvent("portfolio:open-mail"))}
                 aria-label="Mail"
                 title="Mail"
-                className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/35 bg-white/15 text-white backdrop-blur-sm shadow-[0_4px_0_#001A99] hover:bg-[#CCFF00] hover:text-[#141414] hover:border-[#CCFF00] hover:translate-y-[1px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[4px] active:shadow-none transition-all cursor-pointer"
+                className={HERO_ICON_BTN_CLASS}
               >
                 <Mail className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
               </button>
@@ -1196,7 +1199,7 @@ export const Component = ({
                 onClick={() => window.dispatchEvent(new CustomEvent("portfolio:open-resume"))}
                 aria-label="Resume"
                 title="Resume"
-                className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/35 bg-white/15 text-white backdrop-blur-sm shadow-[0_4px_0_#001A99] hover:bg-[#CCFF00] hover:text-[#141414] hover:border-[#CCFF00] hover:translate-y-[1px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[4px] active:shadow-none transition-all cursor-pointer"
+                className={HERO_ICON_BTN_CLASS}
               >
                 <FileText className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
               </button>
@@ -1207,7 +1210,7 @@ export const Component = ({
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 title="LinkedIn"
-                className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/35 bg-white/15 text-white backdrop-blur-sm shadow-[0_4px_0_#001A99] hover:bg-[#CCFF00] hover:text-[#141414] hover:border-[#CCFF00] hover:translate-y-[1px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[4px] active:shadow-none transition-all"
+                className={HERO_ICON_BTN_CLASS}
               >
                 <LinkedInIcon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
               </a>
@@ -1218,9 +1221,20 @@ export const Component = ({
                 rel="noopener noreferrer"
                 aria-label="GitHub"
                 title="GitHub"
-                className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/35 bg-white/15 text-white backdrop-blur-sm shadow-[0_4px_0_#001A99] hover:bg-[#CCFF00] hover:text-[#141414] hover:border-[#CCFF00] hover:translate-y-[1px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[4px] active:shadow-none transition-all"
+                className={HERO_ICON_BTN_CLASS}
               >
                 <GitHubIcon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
+              </a>
+
+              <a
+                href={CONTACT_DATA.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+                className={HERO_ICON_BTN_CLASS}
+              >
+                <InstagramIcon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
               </a>
             </div>
 

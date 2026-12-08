@@ -25,7 +25,7 @@ export interface PipelineScenario {
 }
 
 export interface SocialLink {
-  id: "github" | "linkedin" | "email" | "resume";
+  id: "github" | "linkedin" | "instagram" | "email" | "resume";
   label: string;
   href: string;
   handle: string;
@@ -181,5 +181,6 @@ export interface ContactData {
   email: string;
   github: string;
   linkedin: string;
+  instagram: string;
   topics: string[];
 }

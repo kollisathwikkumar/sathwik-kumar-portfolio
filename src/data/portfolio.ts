@@ -50,6 +50,13 @@ export const SOCIAL_LINKS: SocialLink[] = [
     external: true,
   },
   {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/sathwik_kolli/",
+    handle: "@sathwik_kolli",
+    external: true,
+  },
+  {
     id: "email",
     label: "Email",
     href: "mailto:sathwikkumar271@gmail.com",
@@ -670,6 +677,7 @@ export const CONTACT_DATA: ContactData = {
   email: "sathwikkumar271@gmail.com",
   github: "https://github.com/kollisathwikkumar",
   linkedin: "https://linkedin.com/in/kolli-sathwik-kumar/",
+  instagram: "https://www.instagram.com/sathwik_kolli/",
   topics: [
     "AI Engineering Role / Internship",
     "Agentic Systems Collaboration",

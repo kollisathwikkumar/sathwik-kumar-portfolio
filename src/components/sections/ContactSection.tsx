@@ -3,7 +3,7 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { ArrowUpRight, Mail, FileText, X, Download } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { CONTACT_DATA } from "@/data/portfolio";
 import LazyFloatPool from "@/components/ui/lazy-float-pool";
 import {
@@ -123,6 +123,17 @@ export function ContactSection() {
               >
                 <LinkedInIcon className="h-4 w-4" aria-hidden="true" />
                 <span>LinkedIn</span>
+                <ArrowUpRight className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
+              </a>
+
+              <a
+                href={CONTACT_DATA.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-5 py-3 text-sm font-medium text-white backdrop-blur-md shadow-sm transition-colors duration-150 hover:bg-white hover:text-[#0c3f49]"
+              >
+                <InstagramIcon className="h-4 w-4" aria-hidden="true" />
+                <span>Instagram</span>
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
               </a>
 
