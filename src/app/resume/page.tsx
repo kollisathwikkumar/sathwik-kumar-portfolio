@@ -43,11 +43,14 @@ export default function ResumePage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-[#f4f5f7] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.16)] h-[80svh] min-h-[640px]">
-          <iframe
-            src="/Sathwik_Kumar_Kolli_Resume.pdf#view=FitH"
-            title="Sathwik Kumar Kolli Resume Preview"
-            className="w-full h-full border-0"
+        <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-[#f1f3f6] p-3 sm:p-8 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.16)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/resume-page-1.png"
+            alt="Sathwik Kumar Kolli — Resume"
+            width={1488}
+            height={2104}
+            className="mx-auto w-full max-w-[820px] h-auto rounded-lg border border-neutral-200/80 bg-white shadow-[0_12px_36px_-10px_rgba(0,0,0,0.16)]"
           />
         </div>
       </main>
