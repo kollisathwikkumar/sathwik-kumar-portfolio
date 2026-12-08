@@ -17,6 +17,17 @@ export function ContactSection() {
   const [resumeOpen, setResumeOpen] = React.useState(false);
 
   React.useEffect(() => {
+    const onOpenMail = () => setComposerOpen(true);
+    const onOpenResume = () => setResumeOpen(true);
+    window.addEventListener("portfolio:open-mail", onOpenMail);
+    window.addEventListener("portfolio:open-resume", onOpenResume);
+    return () => {
+      window.removeEventListener("portfolio:open-mail", onOpenMail);
+      window.removeEventListener("portfolio:open-resume", onOpenResume);
+    };
+  }, []);
+
+  React.useEffect(() => {
     if (!composerOpen && !resumeOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";

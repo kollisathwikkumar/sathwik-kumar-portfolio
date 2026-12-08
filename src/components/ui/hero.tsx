@@ -1,13 +1,15 @@
 "use client";
 
 import React from "react";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Mail, FileText } from "lucide-react";
 import {
   motion,
   useMotionValue,
   useReducedMotion,
   useSpring,
 } from "motion/react";
+import { CONTACT_DATA } from "@/data/portfolio";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 
 const ArrowGreenLeft = ({ reduced }: { reduced: boolean | null }) => (
   <svg
@@ -1168,52 +1170,101 @@ export const Component = ({
             </motion.span>
           </h1>
 
-          {/* Scroll to explore cue + Journey button */}
+          {/* Quick action icons + Scroll to explore cue + Journey button */}
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.22 }}
-            className="mt-10 md:mt-12 flex flex-col items-center gap-4"
+            className="mt-7 md:mt-9 flex flex-col items-center gap-6"
           >
-            <div className="flex flex-col items-center">
-              <p
-                className="font-mono text-xs sm:text-sm font-bold tracking-[0.26em] uppercase text-[#CCFF00]"
-                style={{ textShadow: "2px 2px 0 #001A99" }}
+            <div
+              className="flex items-center justify-center gap-3 sm:gap-4"
+              aria-label="Quick links"
+            >
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("portfolio:open-mail"))}
+                aria-label="Mail"
+                title="Mail"
+                className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/35 bg-white/15 text-white backdrop-blur-sm shadow-[0_4px_0_#001A99] hover:bg-[#CCFF00] hover:text-[#141414] hover:border-[#CCFF00] hover:translate-y-[1px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[4px] active:shadow-none transition-all cursor-pointer"
               >
-                {scrollLabel}
-              </p>
-              <div className="mt-1.5 w-28 sm:w-36 h-3.5">
-                <SquiggleWave color="#CCFF00" reduced={reduced} delay={0.55} />
-              </div>
+                <Mail className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("portfolio:open-resume"))}
+                aria-label="Resume"
+                title="Resume"
+                className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/35 bg-white/15 text-white backdrop-blur-sm shadow-[0_4px_0_#001A99] hover:bg-[#CCFF00] hover:text-[#141414] hover:border-[#CCFF00] hover:translate-y-[1px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[4px] active:shadow-none transition-all cursor-pointer"
+              >
+                <FileText className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
+              </button>
+
+              <a
+                href={CONTACT_DATA.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/35 bg-white/15 text-white backdrop-blur-sm shadow-[0_4px_0_#001A99] hover:bg-[#CCFF00] hover:text-[#141414] hover:border-[#CCFF00] hover:translate-y-[1px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[4px] active:shadow-none transition-all"
+              >
+                <LinkedInIcon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
+              </a>
+
+              <a
+                href={CONTACT_DATA.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                title="GitHub"
+                className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/35 bg-white/15 text-white backdrop-blur-sm shadow-[0_4px_0_#001A99] hover:bg-[#CCFF00] hover:text-[#141414] hover:border-[#CCFF00] hover:translate-y-[1px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[4px] active:shadow-none transition-all"
+              >
+                <GitHubIcon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
+              </a>
             </div>
 
-            <a
-              href={journeyHref}
-              onClick={(e) => {
-                if (journeyHref.startsWith("#")) {
-                  const target = document.getElementById(journeyHref.slice(1));
-                  if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+            <div className="flex flex-col items-center gap-4">
+              <div className="flex flex-col items-center">
+                <p
+                  className="font-mono text-xs sm:text-sm font-bold tracking-[0.26em] uppercase text-[#CCFF00]"
+                  style={{ textShadow: "2px 2px 0 #001A99" }}
+                >
+                  {scrollLabel}
+                </p>
+                <div className="mt-1.5 w-28 sm:w-36 h-3.5">
+                  <SquiggleWave color="#CCFF00" reduced={reduced} delay={0.55} />
+                </div>
+              </div>
+
+              <a
+                href={journeyHref}
+                onClick={(e) => {
+                  if (journeyHref.startsWith("#")) {
+                    const target = document.getElementById(journeyHref.slice(1));
+                    if (target) {
+                      e.preventDefault();
+                      target.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
                   }
-                }
-              }}
-              className="group inline-flex items-center gap-2 rounded-full bg-[#CCFF00] px-6 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#141414] shadow-[0_5px_0_#001A99] hover:translate-y-[2px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[5px] active:shadow-none transition-all cursor-pointer"
-            >
-              <span>{journeyLabel}</span>
-              <motion.span
-                aria-hidden="true"
-                animate={reduced ? undefined : { y: [0, 3, 0] }}
-                transition={
-                  reduced
-                    ? undefined
-                    : { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
-                }
-                className="inline-flex"
+                }}
+                className="group inline-flex items-center gap-2 rounded-full bg-[#CCFF00] px-6 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#141414] shadow-[0_5px_0_#001A99] hover:translate-y-[2px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[5px] active:shadow-none transition-all cursor-pointer"
               >
-                <ArrowDown className="h-4 w-4" />
-              </motion.span>
-            </a>
+                <span>{journeyLabel}</span>
+                <motion.span
+                  aria-hidden="true"
+                  animate={reduced ? undefined : { y: [0, 3, 0] }}
+                  transition={
+                    reduced
+                      ? undefined
+                      : { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
+                  }
+                  className="inline-flex"
+                >
+                  <ArrowDown className="h-4 w-4" />
+                </motion.span>
+              </a>
+            </div>
           </motion.div>
         </div>
       </div>
