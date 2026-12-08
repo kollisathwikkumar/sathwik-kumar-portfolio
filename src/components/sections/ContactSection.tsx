@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, Mail, FileText, X } from "lucide-react";
+import { ArrowUpRight, Mail, FileText, X, Download } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { CONTACT_DATA } from "@/data/portfolio";
 import LazyFloatPool from "@/components/ui/lazy-float-pool";
@@ -13,17 +13,19 @@ import {
 
 export function ContactSection() {
   const [composerOpen, setComposerOpen] = React.useState(false);
+  const [resumeOpen, setResumeOpen] = React.useState(false);
 
   React.useEffect(() => {
-    if (!composerOpen) return;
+    if (!composerOpen && !resumeOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setComposerOpen(false);
+        setResumeOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [composerOpen]);
+  }, [composerOpen, resumeOpen]);
 
   const handleSendMail = async (
     payload: PaperPlaneData
@@ -107,14 +109,14 @@ export function ContactSection() {
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
               </a>
 
-              <a
-                href="/Sathwik_Kumar_Kolli_Resume.pdf"
-                download
-                className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-5 py-3 text-sm font-medium text-white backdrop-blur-md shadow-sm transition-colors duration-150 hover:bg-white hover:text-[#0c3f49]"
+              <button
+                type="button"
+                onClick={() => setResumeOpen(true)}
+                className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-5 py-3 text-sm font-medium text-white backdrop-blur-md shadow-sm transition-colors duration-150 hover:bg-white hover:text-[#0c3f49] cursor-pointer"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 <span>Resume</span>
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -151,6 +153,67 @@ export function ContactSection() {
               onSubmit={handleSendMail}
               onClose={() => setComposerOpen(false)}
             />
+          </div>
+        </div>
+      )}
+      {resumeOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Resume Preview — Sathwik Kumar Kolli"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setResumeOpen(false);
+            }
+          }}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#041e26]/60 backdrop-blur-md p-3 sm:p-6"
+        >
+          <div className="w-full max-w-4xl h-[88svh] flex flex-col rounded-2xl border border-white/25 bg-white text-[#141414] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)] overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-neutral-200 bg-white">
+              <div className="min-w-0">
+                <p className="text-sm sm:text-base font-medium text-[#141414] truncate">
+                  Sathwik Kumar Kolli — Resume
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href="/Sathwik_Kumar_Kolli_Resume.pdf"
+                  download="Sathwik_Kumar_Kolli_Resume.pdf"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0038FF] px-4 py-1.5 font-mono text-xs font-semibold text-white hover:bg-[#0028cc] transition-colors"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Download</span>
+                </a>
+
+                <a
+                  href="/Sathwik_Kumar_Kolli_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-neutral-200 px-3 py-1.5 font-mono text-xs font-medium text-[#525252] hover:text-[#141414] hover:border-neutral-400 transition-colors"
+                >
+                  <span>Open</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => setResumeOpen(false)}
+                  aria-label="Close resume preview"
+                  className="inline-flex items-center justify-center rounded-full border border-neutral-200 p-1.5 text-[#525252] hover:text-[#141414] hover:bg-neutral-100 transition-colors cursor-pointer"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div className="relative flex-1 bg-[#f4f5f7]">
+              <iframe
+                src="/Sathwik_Kumar_Kolli_Resume.pdf#view=FitH"
+                title="Sathwik Kumar Kolli Resume Preview"
+                className="w-full h-full border-0"
+              />
+            </div>
           </div>
         </div>
       )}
