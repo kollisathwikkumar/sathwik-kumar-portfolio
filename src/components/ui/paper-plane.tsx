@@ -793,6 +793,7 @@ export function PaperPlane({
   style,
 }: PaperPlaneProps) {
   const sc2 = "pp" + React.useId().replace(/[^a-zA-Z0-9]/g, "");
+  const safeAccent = /^#[0-9a-fA-F]{3,8}$/.test(accent) ? accent : "#0038FF";
   const [phase, setPhase] = React.useState<Phase>("write");
   const [data, setData] = React.useState<PaperPlaneData>({
     name: "",
@@ -879,7 +880,7 @@ export function PaperPlane({
       Math.min(2, window.devicePixelRatio || 1),
       data,
       to,
-      accent,
+      safeAccent,
       dateLabel
     );
     setPhase("folding");
@@ -892,7 +893,7 @@ export function PaperPlane({
   };
 
   const css = `
-.${sc2}{--ac:${accent};font-family:var(--font-geist-sans),ui-sans-serif,system-ui,sans-serif;container-type:inline-size}
+.${sc2}{--ac:${safeAccent};font-family:var(--font-geist-sans),ui-sans-serif,system-ui,sans-serif;container-type:inline-size}
 .${sc2} .pp-slot{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:440/560}
 .${sc2} .pp-paper{position:absolute;inset:0;display:flex;flex-direction:column;padding:9% 9% 7%;background:#fcfcfd;color:#141414;border-radius:18px;border:1px solid rgba(0,56,255,0.14);box-shadow:0 26px 60px -18px rgba(0,18,72,.38),0 4px 12px rgba(0,0,0,.08);
   background-image:repeating-linear-gradient(transparent 0 29px,rgba(0,56,255,.11) 29px 30px);background-position:0 calc(30% - 9px);background-size:100% 100%}
@@ -1040,11 +1041,13 @@ export function PaperPlane({
               </p>
             )}
             <div className="pp-actions">
-              {!deliveryInfo.delivered && deliveryInfo.mailtoUrl && (
-                <a href={deliveryInfo.mailtoUrl} className="pp-mailto">
-                  Open in Mail App ↗
-                </a>
-              )}
+              {!deliveryInfo.delivered &&
+                deliveryInfo.mailtoUrl &&
+                deliveryInfo.mailtoUrl.startsWith("mailto:") && (
+                  <a href={deliveryInfo.mailtoUrl} className="pp-mailto">
+                    Open in Mail App ↗
+                  </a>
+                )}
               <button type="button" className="pp-again" onClick={reset}>
                 Write another
               </button>

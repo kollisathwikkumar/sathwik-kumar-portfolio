@@ -13,6 +13,7 @@ type ContactPayload = {
 
 const DEFAULT_TO_EMAIL = "sathwikkumar271@gmail.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_BODY_BYTES = 16_384;
 
 function stripHeaderControlChars(input: string): string {
   return input.replace(/[\r\n\0]+/g, " ").trim();
@@ -38,11 +39,47 @@ function buildMailtoUrl(
   return `mailto:${to}?subject=${subject}&body=${body}`;
 }
 
+function isAllowedOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  try {
+    const parsed = new URL(origin);
+    if (
+      parsed.protocol === "https:" &&
+      (parsed.hostname === "sathwikkumar.pages.dev" ||
+        parsed.hostname.endsWith(".sathwikkumar.pages.dev"))
+    ) {
+      return true;
+    }
+    if (
+      parsed.protocol === "http:" &&
+      (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+    ) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8" },
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    },
   });
+}
+
+export async function onRequest(context: {
+  request: Request;
+}): Promise<Response> {
+  if (context.request.method !== "POST") {
+    return json({ ok: false, error: "Method not allowed." }, 405);
+  }
+  return json({ ok: false, error: "Invalid request." }, 400);
 }
 
 export async function onRequestPost(context: {
@@ -51,10 +88,42 @@ export async function onRequestPost(context: {
 }): Promise<Response> {
   const { request, env } = context;
 
+  if (!isAllowedOrigin(request)) {
+    return json({ ok: false, error: "Origin not allowed." }, 403);
+  }
+
+  const contentType = request.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return json(
+      { ok: false, error: "Content-Type must be application/json." },
+      415
+    );
+  }
+
+  const contentLength = Number(request.headers.get("content-length") || "0");
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return json({ ok: false, error: "Request body too large." }, 413);
+  }
+
+  let rawText: string;
+  try {
+    rawText = await request.text();
+  } catch {
+    return json({ ok: false, error: "Could not read request body." }, 400);
+  }
+
+  if (rawText.length > MAX_BODY_BYTES) {
+    return json({ ok: false, error: "Request body too large." }, 413);
+  }
+
   let body: ContactPayload;
   try {
-    body = (await request.json()) as ContactPayload;
+    body = JSON.parse(rawText) as ContactPayload;
   } catch {
+    return json({ ok: false, error: "Invalid JSON payload." }, 400);
+  }
+
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
     return json({ ok: false, error: "Invalid request payload." }, 400);
   }
 
@@ -115,6 +184,7 @@ export async function onRequestPost(context: {
           Authorization: `Bearer ${env.RESEND_API_KEY}`,
           "Content-Type": "application/json",
         },
+        signal: AbortSignal.timeout(8000),
         body: JSON.stringify({
           from:
             env.RESEND_FROM || "Portfolio Contact <onboarding@resend.dev>",
@@ -156,6 +226,7 @@ export async function onRequestPost(context: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
+        signal: AbortSignal.timeout(8000),
         body: JSON.stringify({
           access_key: env.WEB3FORMS_ACCESS_KEY,
           name: senderName,
@@ -168,6 +239,16 @@ export async function onRequestPost(context: {
       if (!w3Res.ok) {
         return json(
           { ok: false, error: "Failed to deliver message via Web3Forms." },
+          502
+        );
+      }
+
+      const w3Json = (await w3Res.json().catch(() => null)) as {
+        success?: boolean;
+      } | null;
+      if (!w3Json || w3Json.success !== true) {
+        return json(
+          { ok: false, error: "Web3Forms rejected the submission." },
           502
         );
       }
