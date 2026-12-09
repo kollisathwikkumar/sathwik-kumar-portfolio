@@ -506,6 +506,11 @@ const SlashDoodle = ({
 const EXTRUDE_SHADOW =
   "1px 1px 0 #001A99, 2px 2px 0 #001A99, 3px 3px 0 #001A99, 4px 4px 0 #001A99, 5px 5px 0 #001A99, 6px 6px 0 #001A99, 7px 7px 0 #001A99, 8px 8px 0 #001A99, 9px 9px 0 #001A99, 10px 10px 0 #001A99, 11px 11px 0 #001A99, 12px 12px 0 #001A99, 13px 13px 0 #001A99, 14px 14px 0 #001A99";
 
+const CINEMATIC_EASE = [0.16, 1, 0.3, 1] as const;
+const SHUTTER_EASE = [0.76, 0, 0.24, 1] as const;
+const REVEAL_MASK_HIDDEN = "inset(110% -28px -28px -28px)";
+const REVEAL_MASK_VISIBLE = "inset(-28px -28px -28px -28px)";
+
 export interface HeroProps {
   lines?: [string, string, string];
   scrollLabel?: string;
@@ -520,6 +525,13 @@ export const Component = ({
   journeyHref = "#identity",
 }: HeroProps) => {
   const reduced = useReducedMotion();
+  const [curtainDone, setCurtainDone] = React.useState(false);
+
+  React.useEffect(() => {
+    if (reduced) return;
+    const timer = window.setTimeout(() => setCurtainDone(true), 900);
+    return () => window.clearTimeout(timer);
+  }, [reduced]);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -556,41 +568,80 @@ export const Component = ({
       onPointerLeave={handlePointerLeave}
       className="min-h-[100svh] bg-[#0038FF] flex flex-col justify-center font-sans selection:bg-[#CCFF00] selection:text-black relative overflow-hidden w-full"
     >
+      {/* Cinematic split-shutter reveal overlay (auto-unmounts after opening) */}
+      {!reduced && !curtainDone && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-40 overflow-hidden"
+        >
+          <motion.div
+            initial={{ y: "0%" }}
+            animate={{ y: "-100%" }}
+            transition={{ duration: 0.7, delay: 0.06, ease: SHUTTER_EASE }}
+            className="absolute inset-x-0 top-0 h-1/2 bg-[#001A99] border-b border-[#CCFF00]/75 shadow-[0_8px_32px_rgba(0,10,60,0.45)]"
+          />
+          <motion.div
+            initial={{ y: "0%" }}
+            animate={{ y: "100%" }}
+            transition={{ duration: 0.7, delay: 0.06, ease: SHUTTER_EASE }}
+            className="absolute inset-x-0 bottom-0 h-1/2 bg-[#001A99] border-t border-[#CCFF00]/75 shadow-[0_-8px_32px_rgba(0,10,60,0.45)]"
+          />
+          <motion.div
+            initial={{ scaleX: 0, opacity: 0.95 }}
+            animate={{ scaleX: 1, opacity: 0 }}
+            transition={{ duration: 0.55, ease: CINEMATIC_EASE }}
+            className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] origin-center bg-gradient-to-r from-transparent via-[#CCFF00] to-transparent"
+          />
+        </div>
+      )}
+
       {/* Animated Background Grid */}
       <motion.div
         aria-hidden="true"
+        initial={reduced ? false : { opacity: 0 }}
         animate={
           reduced
             ? undefined
-            : { backgroundPosition: ["0px 0px", "64px 64px"] }
+            : { opacity: 1, backgroundPosition: ["0px 0px", "64px 64px"] }
         }
         transition={
           reduced
             ? undefined
-            : { duration: 16, repeat: Infinity, ease: "linear" }
+            : {
+                opacity: { duration: 0.8, delay: 0.15, ease: "easeOut" },
+                backgroundPosition: { duration: 16, repeat: Infinity, ease: "linear" },
+              }
         }
         className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff18_1px,transparent_1px),linear-gradient(to_bottom,#ffffff18_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0"
       />
 
-      {/* Soft ambient radial depth */}
+      {/* Soft ambient radial spotlight */}
       <motion.div
         aria-hidden="true"
+        initial={reduced ? false : { scale: 0.55, opacity: 0 }}
         animate={
           reduced
             ? undefined
-            : { scale: [1, 1.12, 1], opacity: [0.35, 0.55, 0.35] }
+            : { scale: [1, 1.12, 1], opacity: [0.35, 0.58, 0.35] }
         }
         transition={
           reduced
             ? undefined
-            : { duration: 6, repeat: Infinity, ease: "easeInOut" }
+            : { duration: 6, delay: 0.12, repeat: Infinity, ease: "easeInOut" }
         }
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[78vw] max-w-[900px] aspect-square rounded-full bg-[radial-gradient(circle,rgba(204,255,0,0.14)_0%,rgba(0,26,153,0)_68%)] z-0"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[78vw] max-w-[900px] aspect-square rounded-full bg-[radial-gradient(circle,rgba(204,255,0,0.16)_0%,rgba(0,26,153,0)_68%)] z-0"
       />
 
       {/* Living Hand-Drawn Doodles Layer */}
       <motion.div
         aria-hidden="true"
+        initial={reduced ? false : { opacity: 0, scale: 0.94 }}
+        animate={reduced ? undefined : { opacity: 1, scale: 1 }}
+        transition={
+          reduced
+            ? undefined
+            : { duration: 0.75, delay: 0.32, ease: CINEMATIC_EASE }
+        }
         style={reduced ? undefined : { x: doodleX, y: doodleY }}
         className="pointer-events-none absolute inset-0 max-w-[1440px] mx-auto z-10"
       >
@@ -1011,6 +1062,9 @@ export const Component = ({
       {/* Secondary Counter-Parallax Ambient Ring & Dot Layer */}
       <motion.div
         aria-hidden="true"
+        initial={reduced ? false : { opacity: 0 }}
+        animate={reduced ? undefined : { opacity: 1 }}
+        transition={reduced ? undefined : { duration: 0.7, delay: 0.4 }}
         style={reduced ? undefined : { x: farDoodleX, y: farDoodleY }}
         className="pointer-events-none absolute inset-0 max-w-[1440px] mx-auto z-10"
       >
@@ -1094,21 +1148,39 @@ export const Component = ({
       <div className="relative z-20 py-16 px-4 flex flex-col items-center justify-center w-full max-w-[1440px] mx-auto">
         <div className="relative w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center">
           <h1 className="w-full flex flex-col items-center relative z-10 space-y-2 md:space-y-4 m-0 p-0">
-            {/* Line 1 */}
+            {/* Line 1: Masked sweep + lift */}
             <motion.span
-              initial={reduced ? false : { opacity: 0, x: -24 }}
+              initial={
+                reduced
+                  ? false
+                  : {
+                      opacity: 0,
+                      x: -36,
+                      y: 44,
+                      scale: 1.06,
+                      clipPath: REVEAL_MASK_HIDDEN,
+                    }
+              }
               animate={
                 reduced
                   ? { opacity: 1, x: 0 }
-                  : { opacity: 1, x: 0, y: [0, -6, 0] }
+                  : {
+                      opacity: 1,
+                      x: 0,
+                      y: [0, -6, 0],
+                      scale: 1,
+                      clipPath: REVEAL_MASK_VISIBLE,
+                    }
               }
               transition={
                 reduced
                   ? { duration: 0 }
                   : {
-                      opacity: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-                      x: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-                      y: { duration: 4.2, repeat: Infinity, ease: "easeInOut", delay: 0.4 },
+                      opacity: { duration: 0.55, delay: 0.18, ease: CINEMATIC_EASE },
+                      x: { duration: 0.7, delay: 0.18, ease: CINEMATIC_EASE },
+                      scale: { duration: 0.72, delay: 0.18, ease: CINEMATIC_EASE },
+                      clipPath: { duration: 0.72, delay: 0.18, ease: CINEMATIC_EASE },
+                      y: { duration: 4.2, repeat: Infinity, ease: "easeInOut", delay: 0.9 },
                     }
               }
               className="w-full flex justify-start pl-[8%] md:pl-[22%] relative z-30"
@@ -1124,11 +1196,29 @@ export const Component = ({
               </span>
             </motion.span>
 
-            {/* Line 2 */}
+            {/* Line 2: Center monumental iris rise */}
             <motion.span
-              initial={reduced ? false : { opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              initial={
+                reduced
+                  ? false
+                  : {
+                      opacity: 0,
+                      y: 52,
+                      scale: 1.08,
+                      clipPath: REVEAL_MASK_HIDDEN,
+                    }
+              }
+              animate={
+                reduced
+                  ? { opacity: 1, scale: 1 }
+                  : {
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      clipPath: REVEAL_MASK_VISIBLE,
+                    }
+              }
+              transition={{ duration: 0.76, delay: 0.3, ease: CINEMATIC_EASE }}
               className="w-full flex justify-center relative z-20"
             >
               <span
@@ -1142,21 +1232,39 @@ export const Component = ({
               </span>
             </motion.span>
 
-            {/* Line 3 */}
+            {/* Line 3: Masked sweep + float */}
             <motion.span
-              initial={reduced ? false : { opacity: 0, x: 24 }}
+              initial={
+                reduced
+                  ? false
+                  : {
+                      opacity: 0,
+                      x: 36,
+                      y: 44,
+                      scale: 1.06,
+                      clipPath: REVEAL_MASK_HIDDEN,
+                    }
+              }
               animate={
                 reduced
                   ? { opacity: 1, x: 0 }
-                  : { opacity: 1, x: 0, y: [0, 6, 0] }
+                  : {
+                      opacity: 1,
+                      x: 0,
+                      y: [0, 6, 0],
+                      scale: 1,
+                      clipPath: REVEAL_MASK_VISIBLE,
+                    }
               }
               transition={
                 reduced
                   ? { duration: 0 }
                   : {
-                      opacity: { duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] },
-                      x: { duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] },
-                      y: { duration: 4.6, repeat: Infinity, ease: "easeInOut", delay: 0.6 },
+                      opacity: { duration: 0.55, delay: 0.42, ease: CINEMATIC_EASE },
+                      x: { duration: 0.7, delay: 0.42, ease: CINEMATIC_EASE },
+                      scale: { duration: 0.72, delay: 0.42, ease: CINEMATIC_EASE },
+                      clipPath: { duration: 0.72, delay: 0.42, ease: CINEMATIC_EASE },
+                      y: { duration: 4.6, repeat: Infinity, ease: "easeInOut", delay: 1.15 },
                     }
               }
               className="w-full flex justify-end pr-[8%] md:pr-[20%] relative z-10"
@@ -1173,73 +1281,99 @@ export const Component = ({
             </motion.span>
           </h1>
 
-          {/* Quick action icons + Scroll to explore cue + Journey button */}
-          <motion.div
-            initial={reduced ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.22 }}
-            className="mt-7 md:mt-9 flex flex-col items-center gap-6"
-          >
+          {/* Staggered Quick Actions + Scroll to explore cue + Journey button */}
+          <div className="mt-7 md:mt-9 flex flex-col items-center gap-6">
             <div
               className="flex flex-wrap items-center justify-center gap-3 sm:gap-4"
               aria-label="Quick links"
             >
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent("portfolio:open-mail"))}
-                aria-label="Mail"
-                title="Mail"
-                className={HERO_ICON_BTN_CLASS}
-              >
-                <Mail className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent("portfolio:open-resume"))}
-                aria-label="Resume"
-                title="Resume"
-                className={HERO_ICON_BTN_CLASS}
-              >
-                <FileText className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
-              </button>
-
-              <a
-                href={CONTACT_DATA.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-                className={HERO_ICON_BTN_CLASS}
-              >
-                <LinkedInIcon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
-              </a>
-
-              <a
-                href={CONTACT_DATA.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                title="GitHub"
-                className={HERO_ICON_BTN_CLASS}
-              >
-                <GitHubIcon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
-              </a>
-
-              <a
-                href={CONTACT_DATA.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                title="Instagram"
-                className={HERO_ICON_BTN_CLASS}
-              >
-                <InstagramIcon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
-              </a>
+              {[
+                {
+                  key: "mail",
+                  label: "Mail",
+                  icon: <Mail className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />,
+                  onClick: () => window.dispatchEvent(new CustomEvent("portfolio:open-mail")),
+                },
+                {
+                  key: "resume",
+                  label: "Resume",
+                  icon: <FileText className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />,
+                  onClick: () => window.dispatchEvent(new CustomEvent("portfolio:open-resume")),
+                },
+                {
+                  key: "linkedin",
+                  label: "LinkedIn",
+                  href: CONTACT_DATA.linkedin,
+                  icon: <LinkedInIcon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />,
+                },
+                {
+                  key: "github",
+                  label: "GitHub",
+                  href: CONTACT_DATA.github,
+                  icon: <GitHubIcon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />,
+                },
+                {
+                  key: "instagram",
+                  label: "Instagram",
+                  href: CONTACT_DATA.instagram,
+                  icon: <InstagramIcon className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />,
+                },
+              ].map((item, idx) => (
+                <motion.div
+                  key={item.key}
+                  initial={reduced ? false : { opacity: 0, y: 16, scale: 0.78 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={
+                    reduced
+                      ? { duration: 0 }
+                      : {
+                          duration: 0.45,
+                          delay: 0.56 + idx * 0.055,
+                          ease: CINEMATIC_EASE,
+                        }
+                  }
+                >
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.label}
+                      title={item.label}
+                      className={HERO_ICON_BTN_CLASS}
+                    >
+                      {item.icon}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={item.onClick}
+                      aria-label={item.label}
+                      title={item.label}
+                      className={HERO_ICON_BTN_CLASS}
+                    >
+                      {item.icon}
+                    </button>
+                  )}
+                </motion.div>
+              ))}
             </div>
 
             <div className="flex flex-col items-center gap-4">
-              <div className="flex flex-col items-center">
+              <motion.div
+                initial={
+                  reduced
+                    ? false
+                    : { opacity: 0, clipPath: "inset(0 100% 0 0)" }
+                }
+                animate={
+                  reduced
+                    ? { opacity: 1 }
+                    : { opacity: 1, clipPath: "inset(0 0% 0 0)" }
+                }
+                transition={{ duration: 0.55, delay: 0.8, ease: CINEMATIC_EASE }}
+                className="flex flex-col items-center"
+              >
                 <p
                   className="font-mono text-xs sm:text-sm font-bold tracking-[0.26em] uppercase text-[#CCFF00]"
                   style={{ textShadow: "2px 2px 0 #001A99" }}
@@ -1247,12 +1381,15 @@ export const Component = ({
                   {scrollLabel}
                 </p>
                 <div className="mt-1.5 w-28 sm:w-36 h-3.5">
-                  <SquiggleWave color="#CCFF00" reduced={reduced} delay={0.55} />
+                  <SquiggleWave color="#CCFF00" reduced={reduced} delay={0.88} />
                 </div>
-              </div>
+              </motion.div>
 
-              <a
+              <motion.a
                 href={journeyHref}
+                initial={reduced ? false : { opacity: 0, y: 14, scale: 0.88 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.92, ease: CINEMATIC_EASE }}
                 onClick={(e) => {
                   if (journeyHref.startsWith("#")) {
                     const target = document.getElementById(journeyHref.slice(1));
@@ -1262,8 +1399,17 @@ export const Component = ({
                     }
                   }
                 }}
-                className="group inline-flex items-center gap-2 rounded-full bg-[#CCFF00] px-6 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#141414] shadow-[0_5px_0_#001A99] hover:translate-y-[2px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[5px] active:shadow-none transition-all cursor-pointer"
+                className="group relative overflow-hidden inline-flex items-center gap-2 rounded-full bg-[#CCFF00] px-6 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#141414] shadow-[0_5px_0_#001A99] hover:translate-y-[2px] hover:shadow-[0_3px_0_#001A99] active:translate-y-[5px] active:shadow-none transition-all cursor-pointer"
               >
+                {!reduced && (
+                  <motion.span
+                    aria-hidden="true"
+                    initial={{ x: "-130%" }}
+                    animate={{ x: "230%" }}
+                    transition={{ duration: 0.7, delay: 1.25, ease: "easeInOut" }}
+                    className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                  />
+                )}
                 <span>{journeyLabel}</span>
                 <motion.span
                   aria-hidden="true"
@@ -1277,9 +1423,9 @@ export const Component = ({
                 >
                   <ArrowDown className="h-4 w-4" />
                 </motion.span>
-              </a>
+              </motion.a>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
